@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic Election Navigator</title>
+    <meta name="description" content="An AI-powered, agentic assistant for the election process.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗳️</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Visual Panel -->
+        <aside class="hero-panel" aria-label="Visual Information Panel">
+            <div class="hero-content">
+                <div class="logo-container">
+                    <div class="logo-icon" aria-hidden="true">🗳️</div>
+                    <h1>Election Navigator <span style="font-size: 0.5em; background: var(--accent-gradient); color: white; padding: 2px 8px; border-radius: 12px; vertical-align: middle;">V2</span></h1>
+                </div>
+                <p class="subtitle">Your agentic, unbiased guide to the voting process.</p>
+                
+                <div class="dynamic-visuals" id="dynamicVisuals" aria-live="polite">
+                    <!-- Dynamic widgets (Maps/Timelines) will be injected here -->
+                    <div class="glass-card decorative" id="welcomeWidget">
+                        <h3>Ask about Deadlines or Locations</h3>
+                        <p>Try saying: "I live in Atlanta, where do I vote?" or "What are the deadlines for Georgia?"</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-background"></div>
+        </aside>
+
+        <!-- Main Chat Interface -->
+        <main class="chat-panel" aria-label="Chat Interface">
+            <header class="chat-header">
+                <h2>AI Agent</h2>
+                <div class="status-indicator">
+                    <span class="dot online"></span> Secure Connection
+                </div>
+            </header>
+
+            <div class="chat-history" id="chatHistory" aria-live="polite" role="log">
+                <div class="message assistant-message intro">
+                    <div class="message-content glass-card">
+                        <p>Hello! I am an AI agent equipped to help you with election processes. I can look up voting locations, deadlines, and answer general questions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="suggestion-chips" id="suggestionChips">
+                <!-- Injected via JS Component -->
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chatForm">
+                    <input type="text" id="userInput" placeholder="Ask a question..." aria-label="Type your question here" required autocomplete="off">
+                    <button type="submit" id="sendBtn" aria-label="Send message">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                            <path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- ES Module Entry Point -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
